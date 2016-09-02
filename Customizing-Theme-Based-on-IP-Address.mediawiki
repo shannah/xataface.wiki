@@ -18,11 +18,11 @@ The PHP functions are called [http://ca3.php.net/long2ip long2ip] and [http://ca
 
 So we have stored a start IP address and an end IP address as integers, we could simply query the database to see if a given IP address falls in that range as follows:
 
-<code><pre>
+<pre>
 $intIP = ip2long($_SERVER['REMOTE_ADDR']);
 $sql = sprintf('select * from ip_blocks where start_ip<=%u and end_ip>=%u', $intIP, $intIP);
 ... etc....
-</pre></code>
+</pre>
 
 '''It is important to note that you need to use the sprintf() function for converting $intIP into a string because PHP will convert it to an integer which could overflow if you leave it to do a default conversion.'''
 	
