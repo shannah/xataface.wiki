@@ -63,7 +63,7 @@ That's all there is to it!  Point your web browser to the index.php file we just
 
 ====New Record Form====
 
-[[Image:http://media.weblite.ca/files/photos/people-new-record.png?max_width=400]]
+[[http://media.weblite.ca/files/photos/people-new-record.png?max_width=400]]
 
 ====List View====
 
