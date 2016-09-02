@@ -28,7 +28,7 @@ $sql = sprintf('select * from ip_blocks where start_ip<=%u and end_ip>=%u', $int
 	
 For the above query, we assuming a table with a definition like:
 
-<code><pre>
+<pre>
 create table ip_blocks (
     ip_block_id int(11) not null primary key,
     start_ip unsigned int(11) not null
@@ -36,13 +36,13 @@ create table ip_blocks (
     key (start_ip),
     key (end_ip)
 )
-</pre></code>
+</pre>
 	
 Now if we attach some information to the IP block, like the theme that should be used, we can check the user IP address against the available IP blocks at the beginning of each request to set the theme for that request.  We will use the [[beforeHandleRequest]] method of the [[Application Delegate Class]] to house this because it allows us to set things like the theme or change the user's action.
 
 e.g.
 
-<code>
+<pre>
 class conf_ApplicationDelegate {
 	function beforeHandleRequest(){
 		$app = Dataface_Application::getInstance();
@@ -80,7 +80,7 @@ class conf_ApplicationDelegate {
 		}
 	}
 }
-</code>
+</pre>
 
 The above snippet makes use of the [[df_register_skin]] method that registers a theme to be used dynamically.  The first parameter is the theme name, and the second parameter is the path to the theme.
 
@@ -92,7 +92,7 @@ This code works great if we already have IP addresses stored properly as integer
 
 So, in our delegate class we would have:
 
-<code>
+<pre>
 <?php
 class tables_ip_blocks {
 
@@ -135,7 +135,7 @@ class tables_ip_blocks {
 	
 	
 }
-</code>
+</pre>
 
 The [[field__pullValue]] and [[field__pushValue]] method should be inverses of each other.
 
@@ -146,7 +146,7 @@ Now, on the edit form, users can enter and edit IP addresses in the normal forma
 
 There is only one thing remaining, though.  In the list view still shows the integer version of the IP addresses. We want them to show them as regular IP addresses.  So we add [[field__display]] methods to our delegate class:
 
-<code>
+<pre>
 function start_ip__display($record){
 	$val = $record->val('start_ip');
 	if ( $val )
@@ -161,7 +161,7 @@ function end_ip__display($record){
 	}
 	return $val;
 }
-</code>
+</pre>
 
 ==References==
 
