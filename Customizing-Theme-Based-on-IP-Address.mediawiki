@@ -18,17 +18,17 @@ The PHP functions are called [http://ca3.php.net/long2ip long2ip] and [http://ca
 
 So we have stored a start IP address and an end IP address as integers, we could simply query the database to see if a given IP address falls in that range as follows:
 
-<code>
+<code><pre>
 $intIP = ip2long($_SERVER['REMOTE_ADDR']);
 $sql = sprintf('select * from ip_blocks where start_ip<=%u and end_ip>=%u', $intIP, $intIP);
 ... etc....
-</code>
+</pre></code>
 
 '''It is important to note that you need to use the sprintf() function for converting $intIP into a string because PHP will convert it to an integer which could overflow if you leave it to do a default conversion.'''
 	
 For the above query, we assuming a table with a definition like:
 
-<code>
+<code><pre>
 create table ip_blocks (
     ip_block_id int(11) not null primary key,
     start_ip unsigned int(11) not null
@@ -36,7 +36,7 @@ create table ip_blocks (
     key (start_ip),
     key (end_ip)
 )
-</code>
+</pre></code>
 	
 Now if we attach some information to the IP block, like the theme that should be used, we can check the user IP address against the available IP blocks at the beginning of each request to set the theme for that request.  We will use the [[beforeHandleRequest]] method of the [[Application Delegate Class]] to house this because it allows us to set things like the theme or change the user's action.
 
