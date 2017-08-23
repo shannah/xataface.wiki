@@ -8,6 +8,10 @@ You can use the `widget:atts:data-xf-update-url` fields.ini property to make a f
 
 `<json-path-query>` is a http://jsonpath.com/[jsonPath] query describing which part of the JSON response should be used as the new field value.
 
+== Triggers
+
+The field will be updated whenever the URL would be changed.  The URL template may include variables with the syntax `{fieldname}` that will be replaced by the corresponding field when generating the web service URL.  If the values of any of the fields marked as variables changes, it will trigger an update.
+
 == Example
 
 Consider the following fields.ini file:
