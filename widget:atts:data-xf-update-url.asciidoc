@@ -1,0 +1,35 @@
+You can use the `widget:atts:data-xf-update-url` fields.ini property to make a field dynamically update whenever one or more other fields on the same form is changed.  When a change is detected, the field will load new data from a JSON web service specified by the URL in the property.
+
+== Syntax
+
+`widget:atts:data-xf-update-url=<url-template>#<json-path-query>`
+
+`<url-template>` is a string that is used as a template for the URL to the web service from which to load the field's content.  The template should contain one or more placeholders of the form `{fieldname}` which are replaced by the form value of the corresponding field.  
+
+`<json-path-query>` is a http://jsonpath.com/[jsonPath] query describing which part of the JSON response should be used as the new field value.
+
+== Example
+
+Consider the following fields.ini file:
+
+[source,ini
+----
+[ProgramID]
+widget:type=select
+vocabulary=programs
+
+[ProgramTitle]
+widget:atts:data-xf-update-url="index.php?-action=export_json&-table=Programs&ProgramID={ProgramID}#0.ProgramTitle
+----
+
+In the above example, whenever the `ProgramID` field is changed (say to a value of "1"), it will trigger an AJAX request to `index.php?-action=export_json&-table=Programs&ProgamID=1`.
+
+The JSON response will look like:
+
+[source,json]
+----
+[{"ProgramID":"1", "ProgramTitle":"Some program", ....}]
+----
+
+When it receives the response, it will take the `ProgramTitle` attribute of the first result in the JSON response, and place it in the ProgramTitle field.  In the above example, it would be "Some program".
+ 
