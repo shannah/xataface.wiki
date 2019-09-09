@@ -1,0 +1,74 @@
+== Tables Navigation Menu
+
+The top-level navigation menu in Xataface allows you to select which database table you with to work with.  By default, it is generated from the `[_tables]` section of the conf.ini file.
+
+For example, given the following _tables section:
+
+[source,ini]
+----
+[_tables]
+    students=Students
+    countries=Countries
+    provinces=Provinces
+----
+
+Xataface will generate a menu that looks like:
+
+image::images/Image-090919-035730.434.png[Tables navigation menu in Xataface]
+
+=== Custom Navigation Menu
+
+**New in Xataface 3.0**
+
+In some cases, you may want to generate your own custom menu.  For example, you may want to group some tables together into a single drop-down menu.  You can do this by defining actions inside your actions.ini file in the `_tables` category.
+
+For example:
+
+**actions.ini**
+
+[source,ini]
+----
+[menu_students]
+    label=Students
+    category=_tables
+    url="?-table=students"
+    selected_condition="$table=='students'"
+
+[menu_setup]
+    label=Setup
+    category=_tables
+    subcategory=_tables_setup
+    order=10
+
+[menu_countries]
+    label="Countries"
+    category=_tables_setup
+    url="?-table=countries"
+    selected_condition="$table=='countries'"
+
+[menu_provinces]
+    label="Provinces"
+    category=_tables_setup
+    url="?-table=provinces"
+    selected_condition="$table=='provinces'"
+
+----
+
+In this case we have defined two top-level menus in the `_tables` category: "menu_students" and "menu_setup".  The "menu_setup" action has uses the "subcategory" property to assert that it is a drop-down menu.  Any actions in the "_tables_setup" category will be included in this drop-down menu.
+
+The resulting menu for this setup would be:
+
+
+image::images/Image-090919-040337.158.png[Custom tables navigation menu]
+
+If you hover over the "Setup" menu, it will expand:
+
+image::images/Image-090919-040419.853.png[Hovering over the Setup drop-down menu]
+
+
+
+
+
+
+
+
