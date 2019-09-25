@@ -191,6 +191,5 @@ At this point, we are ready to try out our new dashboard to see how it works.  W
 
 This dashboard presents a major improvement to our application as it is now much more user friendly.
 
-<nowiki>
-<img src="http://media.weblite.ca/files/photos/pub-dashboard.png?max_width=640"/>
-</nowiki>
+
+![Dashboard picture](http://media.weblite.ca/files/photos/pub-dashboard.png?max_width=640)
