@@ -39,21 +39,21 @@ To create this dashboard we will follow the steps listed below (and mentioned ab
 
 This may seem unorthodox but it just happens to make our lives easier in the long run.  By creating a dummy table we are able to cause that table to be listed first in the ''_tables'' section of the [[conf.ini file]] and thus be the default table when users visit our application.
 
-<code>
+```sql
 CREATE TABLE dashboard (
     dashboard_id int(11) not null auto_increment primary key
 );
 INSERT INTO dashboard values (1);
-</code>
+```
 
 ===Step 2: Make ''dashboard'' table default===
 
 We now modify the conf.ini file to list the ''dashboard'' table first:
-<code>
+```
 [_tables]
     dashboard=Dashboard
     bibliographies=Bibliographies
-</code>
+```
 
 ===Step 3: Create a Dashboard action and associated template===
 
@@ -63,7 +63,7 @@ This is the step where we actually create our dashboard action.  There are three
 
 The actual action will be located in the ''actions/dashboard.php'' file of our application, and looks like:
 
-<code>
+```php
 <?php
 class actions_dashboard {
     function handle(&$params){
@@ -71,7 +71,7 @@ class actions_dashboard {
         df_display(array('bibliographies'=>$bibs), 'dashboard.html');
     }
 }
-</code>
+```
 
 All this does is loads the ''bibliographies'' records owned by the current user. Elsewhere we are using security filters so that the user can only see ''his'' bibliographies, which is why we don't need to specify any query here in the ''df_get_records_array'' function.
 
@@ -80,7 +80,7 @@ It then passes those bibliographies to the ''dashboard.html'' template that we c
 ====Creating the Action's Template====
 
 The template for our action is located in the ''templates/dashboard.html'' file:
-<code>
+```
 {use_macro file="Dataface_Main_Template.html"}
     {fill_slot name="main_column"}
         <h1>Welcome to the BibTeX Publication Management System (BPMS)</h1>
@@ -121,7 +121,7 @@ The template for our action is located in the ''templates/dashboard.html'' file:
             </ul>
     {/fill_slot}
 {/use_macro}
-</code>
+```
 
 A few key things to notice in this template:
 
@@ -134,10 +134,10 @@ A few key things to notice in this template:
 
 Currently our dashboard action has no permissions attached to it so users can see it whether they are logged in or not.  In this particular application we want to require users to log in, and we have set permissions for all logged in users to NO_ACCESS().  Unfortunately this permission setting is only helpful if our action requires a particular permission to access it.  We'll require the 'view' permission for this action, by adding the following to the actions.ini file:
 
-<code>
+```
 [dashboard]
     permission=view
-</code>
+```
 
 
 ===Step 4: Specify permissions===
@@ -164,8 +164,7 @@ Notice that this [[getPermissions]] method returns all permissions only if the u
 
 Now we just have one more detail that needs to be taken care of.  We want the ''dashboard'' action to be the default action for the ''dashboard'' table only.  By default we would see the ''list'' action which isn't helpful at all, so we will want to add a rule in our application delegate class to ensure that the user only sees our custom ''dashboard'' action if they access the ''dashboard'' table.  We define a beforeHandleRequest() method in our conf/ApplicationDelegate.php (the application delegate class) file for this purpose:
 
-<code>
-<?php
+```php
 class conf_ApplicationDelegate {
     
 ...
@@ -182,7 +181,7 @@ class conf_ApplicationDelegate {
     
     ...
 }
-</code>
+```
 
 This simply checks to see if the table is ''dashboard'' and changes the current action to ''dashboard'' if so.
 
